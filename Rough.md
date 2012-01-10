@@ -119,6 +119,35 @@ Just like in Smalltalk’s Application Model, the Presentation Model class sits 
 This model allows you to implement the synchronisation code in the View or the Presentation Model. Therefore, it is a developer’s decision whether the View should reference the Presentation Model, or the Presentation Model should reference the View "
 
 
+Key Benefits
+
+Before using any pattern a developers needs to consider the pros and cons of using it. There are a number of key benefits to using either the MVC or MVP pattern (See list below). But, there also a few draw backs to consider. The biggest drawbacks are additional complexity and learning curve. While the patterns may not be appropriate for simple solutions; advance solutions can greatly benefit from using the pattern. I’m my experience a have seen a few solutions eliminate a large amount of complexity but being re-factored to use either pattern.
+ 
+* Loose coupling – The presenter/controller are an intermediary between the UI code and the model. This allows the view and the model to evolve independently of each other.
+* Clear separation of concerns/responsibility
+* UI (Form or Page) – Responsible for rending UI elements
+* Presenter/controller – Responsible for reacting to UI events and interacts with the model
+* Model – Responsible for business behaviors and state management
+* Test Driven – By isolating each major component (UI, Presenter/controller, and model) it is easier to write unit tests. This is especially true when using the MVP pattern which only interacts with the view using an interface.
+* Code Reuse – By using a separation of concerns/responsible design approach you will increase code reuse. This is especially true when using a full blown domain model and keeping all the business/state management logic where it belongs.
+* Hide Data Access – Using these patterns forces you to put the data access code where it belongs in a data access layer. There a number of other patterns that typical works with the MVP/MVC pattern for data access. Two of the most common ones are repository and unit of work. (See Martin Fowler – Patterns of Enterprise Application Architecture for more details)
+* Flexibility/Adaptable – By isolating most of your code into the presenter/controller and model components your code base is more adaptable to change. For example consider how much UI and data access technologies have changed over the years and the number of choices we have available today. A properly design solution using MVC or MVP can support multi UI and data access technologies at the same time.
+
+**Key Differences**
+
+So what really are the differences between the MVC and MVP pattern?. Actually there are not a whole lot of differences between them. Both patterns focus on separating responsibility across multi components and promote loosely coupling the UI (View) from the business layer (Model).  The major differences are how the pattern is implemented and in some advanced scenarios you need both presenters and controllers.
+ 
+Here are the key differences between the patterns:
+ 
+**MVP Pattern**
+* View is more loosely coupled to the model. The presenter is responsible for binding the model to the view.
+* Easier to unit test because interaction with the view is through an interface
+* Usually view to presenter map one to one. Complex views may have multi presenters.
+ 
+**MVC Pattern**
+* Controller are based on behaviors and can be shared across views
+* Can be responsible for determining which view to display (Front Controller Pattern)
+
 # Summarization
 
 Summary
