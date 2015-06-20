@@ -1,1 +1,1 @@
-Welcome to the backbone-fundamentals wiki!
+Welcome to the backbone-fundamentals wiki! A more clear description of this software is coming soon.
